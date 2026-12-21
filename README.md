@@ -1,6 +1,6 @@
 # 📋 TaskMaker
 
-Gerenciador de tarefas Full Stack, criado para aprender **NestJS**, **Angular** e **PostgreSQL** na prática.
+Gerenciador de tarefas Full Stack
 
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
