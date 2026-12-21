@@ -1,59 +1,81 @@
-# Frontend
+# 📋 TaskMaker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Gerenciador de tarefas Full Stack, criado para aprender **NestJS**, **Angular** e **PostgreSQL** na prática.
 
-## Development server
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-0F0F11?logo=angular&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 
-To start a local development server, run:
+## ✨ Funcionalidades planejadas
 
-```bash
-ng serve
+- [ ] Criar, editar e excluir tarefas
+- [ ] Controlar o status (A fazer, Em andamento, Concluída)
+- [ ] Definir prioridades
+- [ ] Filtrar e pesquisar tarefas
+- [ ] Visualizar em quadro (Kanban)
+- [ ] Integrar a interface web à API
+
+## 🛠️ Tecnologias
+
+| Camada | Tecnologia |
+|---|---|
+| Frontend | Angular e CSS |
+| Backend | NestJS (API REST) |
+| Banco de dados | PostgreSQL com SQL puro (`pg`) |
+| Testes | Jest e Thunder Client |
+| ORM (etapa futura) | Prisma |
+
+## 📁 Estrutura
+
+```
+TaskMaker/
+├── backend/    # API em NestJS
+├── frontend/   # Interface em Angular
+├── database/   # Scripts SQL
+└── docs/       # Documentação
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🚀 Como rodar
 
-## Code scaffolding
+### Pré-requisitos
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js e npm
+- PostgreSQL
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Banco de dados
 
 ```bash
-ng generate --help
+sudo -u postgres createuser --pwprompt taskmaker_user
+sudo -u postgres createdb -O taskmaker_user taskmaker
+psql -h localhost -U taskmaker_user -d taskmaker -f database/schema.sql
 ```
 
-## Building
-
-To build the project run:
+### Backend
 
 ```bash
-ng build
+cd backend
+npm install
+npm run start:dev
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+A API fica em `http://localhost:3000`.
 
-## Running unit tests
+### Frontend
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Em outro terminal, a partir da raiz:
 
 ```bash
-ng test
+cd frontend
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+A interface fica em `http://localhost:4200`.
 
-For end-to-end (e2e) testing, run:
+> A integração da API com o banco e com a interface ainda está em desenvolvimento.
 
-```bash
-ng e2e
-```
+## 🎯 Objetivo
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Projeto de estudo: o código é escrito à mão para entender cada parte, do banco de dados à tela.
