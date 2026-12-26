@@ -1,0 +1,61 @@
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<section class="toolbar">
+  <input
+    type="search"
+    placeholder="Pesquisar tarefas..."
+    [ngModel]="search()"
+    (ngModelChange)="search.set($event)"
+  />
+  <select [ngModel]="priorityFilter()" (ngModelChange)="priorityFilter.set($event)">
+    <option value="">Todas as prioridades</option>
+    <option value="low">Baixa</option>
+    <option value="medium">Média</option>
+    <option value="high">Alta</option>
+  </select>
+</section>
+
+<section class="new-task">
+  <input [(ngModel)]="newTitle" placeholder="Título da tarefa" />
+  <input [(ngModel)]="newDescription" placeholder="Descrição (opcional)" />
+  <select [(ngModel)]="newPriority">
+    <option value="low">Baixa</option>
+    <option value="medium">Média</option>
+    <option value="high">Alta</option>
+  </select>
+  <button (click)="add()">Adicionar</button>
+</section>
+
+<section class="board">
+  @for (col of columns; track col.status) {
+    <div class="column" [attr.data-status]="col.status">
+      <h2>{{ col.label }} <span class="count">{{ byStatus(col.status).length }}</span></h2>
+
+      @for (task of byStatus(col.status); track task.id) {
+        <article class="card">
+          <div class="card-head">
+            <strong>{{ task.title }}</strong>
+            <button class="icon" (click)="remove(task)" title="Excluir">✕</button>
+          </div>
+          @if (task.description) {
+            <p>{{ task.description }}</p>
+          }
+          <div class="card-foot">
+            <span class="tag" [attr.data-priority]="task.priority">
+              {{ priorityLabel[task.priority] }}
+            </span>
+            <select [ngModel]="task.status" (ngModelChange)="move(task, $event)">
+              @for (c of columns; track c.status) {
+                <option [value]="c.status">{{ c.label }}</option>
+              }
+            </select>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty">Nenhuma tarefa</p>
+      }
+    </div>
+  }
+</section>

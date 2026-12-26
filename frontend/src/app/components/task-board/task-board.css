@@ -1,0 +1,31 @@
+.error { background: #fde8e8; color: #b42318; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
+
+.toolbar, .new-task { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+input, select { padding: 8px 12px; border: 1px solid #d5d8de; border-radius: 8px; background: #fff; font: inherit; }
+.toolbar input { flex: 1; min-width: 200px; }
+.new-task input:first-child { flex: 1; min-width: 180px; }
+.new-task input:nth-child(2) { flex: 2; min-width: 200px; }
+button { padding: 8px 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font: inherit; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+.column { background: #ebedf1; border-radius: 12px; padding: 16px; border-top: 4px solid; }
+.column[data-status='pending'] { border-color: #e11d74; }
+.column[data-status='in_progress'] { border-color: #2563eb; }
+.column[data-status='done'] { border-color: #16a34a; }
+.column h2 { font-size: 1rem; margin: 0 0 12px; }
+.count { background: #fff; border-radius: 999px; padding: 2px 8px; font-size: 0.8rem; margin-left: 6px; }
+
+.card { background: #fff; border: 1px solid #e3e5ea; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.card-head { display: flex; justify-content: space-between; gap: 8px; }
+.card p { margin: 8px 0; color: #5b6270; font-size: 0.9rem; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.card-foot select { padding: 4px 8px; font-size: 0.85rem; }
+.icon { background: transparent; color: #8a909c; padding: 0 4px; }
+.icon:hover { background: transparent; color: #b42318; }
+
+.tag { padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.tag[data-priority='low'] { background: #e6f4ea; color: #16803c; }
+.tag[data-priority='medium'] { background: #fff4d6; color: #a15c00; }
+.tag[data-priority='high'] { background: #fde8e8; color: #b42318; }
+.empty { color: #8a909c; font-size: 0.9rem; text-align: center; }
