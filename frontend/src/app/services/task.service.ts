@@ -6,14 +6,14 @@ import { NewTask, Task } from '../models/task.model';
 @Injectable({ providedIn: 'root' })
 export class TaskService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:3000/tasks';
+  private url = 'http://localhost:5271/api/tasks';
 
   list(): Observable<Task[]> {
     return this.http.get<Task[]>(this.url);
   }
 
-  create(task: NewTask): Observable<Task> {
-    return this.http.post<Task>(this.url, task);
+  createTask(title: string) {
+    return this.http.post<Task>('http://localhost:5271/api/tasks', { title });
   }
 
   update(id: number, changes: Partial<NewTask>): Observable<Task> {

@@ -17,6 +17,7 @@ export class TaskBoard implements OnInit {
   priorityFilter = signal('');
   error = signal('');
 
+  title = '';
   newTitle = '';
   newDescription = '';
   newPriority: Priority = 'medium';
@@ -63,25 +64,19 @@ export class TaskBoard implements OnInit {
     });
   }
 
-  add() {
-    const title = this.newTitle.trim();
-    if (!title) return;
-
-    this.service
-      .create({
-        title,
-        description: this.newDescription.trim() || undefined,
-        priority: this.newPriority,
-      })
-      .subscribe({
-        next: (created) => {
-          this.tasks.update((list) => [...list, created]);
+ 
+  createTask() {
+    this.service.createTask(this.newTitle).subscribe({
+     next: (created) => {
+        this.tasks.update((list) => 
+          [ ...list, 
+          { ...created, id: Date.now(), status: 'pending'} as Task,
+          ]);
           this.newTitle = '';
-          this.newDescription = '';
-          this.newPriority = 'medium';
-        },
-        error: () => this.error.set('Erro ao criar a tarefa.'),
-      });
+      },
+      error: () => this.error.set('Erro ao criar a tarefa.'),
+    });
+
   }
 
   move(task: Task, status: Status) {
@@ -98,4 +93,5 @@ export class TaskBoard implements OnInit {
       error: () => this.error.set('Erro ao excluir a tarefa.'),
     });
   }
+
 }
